@@ -1,0 +1,15 @@
+[package]
+name = "true_pass_rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aes = "0.9.4"
+dotenvy = "0.15.7"
+eframe = "0.31"
+egui = "0.31"
+egui_extras = "0.31"
+emath = "0.31"
+generic-array = "1.4.5"
+mysql = "28.0.4"
+urlencoding = "2.1.3"
