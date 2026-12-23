@@ -27,8 +27,6 @@ pub fn connect_to_database() -> std::result::Result<Vec<PWEntry>, Box<dyn std::e
         "mysql://{}:{}@{}:{}/{}",
         db_user, encoded_password, db_host, db_port, db_name
     );
-
-    println!("{}", url);
     let pool = Pool::new(url.as_str())?;
     let mut conn = pool.get_conn()?;
 
@@ -36,14 +34,6 @@ pub fn connect_to_database() -> std::result::Result<Vec<PWEntry>, Box<dyn std::e
         "SELECT * FROM password_table",
         |(entry_id, website, username, password)| PWEntry { entry_id, website, username, password },
     )?;
-
-    //for entry in &select_statement {
-    //    let plaintext = mysql_aes_decrypt(&entry.password, secret_key.as_bytes());
-    //    let password = String::from_utf8(plaintext).unwrap();
-    //    println!("{} {} {}", entry.website, entry.username, password);
-    //}
-    //println!("Yay!");
-
     Ok(entries)
 }
 
