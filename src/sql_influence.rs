@@ -62,7 +62,7 @@ pub fn mysql_aes_decrypt(ciphertext: &[u8], key_str: &[u8]) -> Vec<u8> {
 
     let mut plaintext = Vec::with_capacity(ciphertext.len());
     for chunk in ciphertext.chunks(16) {
-        let mut block: Array<u8, _> = Array::clone_from_slice(chunk);
+        let mut block: Array<u8, _> = Array::try_from(chunk).expect("chunk is not 16 bytes");
         cipher.decrypt_block(&mut block);
         plaintext.extend_from_slice(&block);
     }
